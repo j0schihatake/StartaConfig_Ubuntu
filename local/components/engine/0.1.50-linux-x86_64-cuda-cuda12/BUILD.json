@@ -1,0 +1,1 @@
+{"version": "0.1.50", "source": "f-0243-rel 1aff6d14117b", "archs": [60, 61, 70, 75, 80, 86, 89], "vision_archs": "60;61;70;75;80;86;89", "ptx": true, "cuda": "12.9", "portable": true, "vision": "cuda12.9"}

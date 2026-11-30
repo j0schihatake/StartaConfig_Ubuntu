@@ -1,0 +1,2 @@
+{"label": "baseline", "run": 1, "model": "qwen3.8-flash-next-iq2_xs", "elapsed_s": 11.091, "ttft_s": 3.419, "prompt_tokens": 76, "completion_tokens": 128, "end_to_end_tok_s": 11.541, "stream_decode_tok_s": 16.556}
+{"label": "baseline", "run": 2, "model": "qwen3.8-flash-next-iq2_xs", "elapsed_s": 6.189, "ttft_s": 0.377, "prompt_tokens": 76, "completion_tokens": 128, "end_to_end_tok_s": 20.682, "stream_decode_tok_s": 21.86}

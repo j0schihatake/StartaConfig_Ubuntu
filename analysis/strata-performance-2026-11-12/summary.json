@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-12",
+  "hardware": "i7-7700HQ, GTX 1070 8 GiB, RAM 64 GB, SATA SSD",
+  "active_profile": "local/strata-iq2_xs.json",
+  "change_applied": "Disabled conflicting user strata-iq2xs.service (1474 restart attempts observed). System strata.service stays active.",
+  "comparison": {
+    "method": "Same prompt, temperature=0, 128 output tokens, two requests each. Second requests compared; sequential local measurements, not a sustained benchmark.",
+    "baseline_engine_decode_tok_s": 21.8,
+    "candidate_engine_decode_tok_s": 12.3,
+    "baseline_free_vram_mib_after_requests": 262,
+    "candidate_free_vram_mib_after_requests": 938,
+    "limitation": "128 tokens exhausted the reasoning phase; this measures token generation including reasoning, not time to a completed code answer or answer quality. Thermal/load variation was not controlled."
+  },
+  "candidate": "reserve 1280 MiB + prompt checkpoints every 4096 tokens + tail/spread. Not applied to system service; long-context benefits not measured.",
+  "prepared_profile": {
+    "file": "strata-iq2_xs-performance.json",
+    "only_change": "idle_unload_s: 600 -> 300 (user requested 5 minutes)",
+    "tradeoff": "Unload model after five minutes without requests.",
+    "applied": false,
+    "verification": "300-second source profile prepared; installed root-owned profile still has 3600 seconds, pending sudo bash tools/set-strata-idle.sh 300."
+  },
+  "permissions": "Installer executed by user with sudo; application verified read-only.",
+  "final_state": "System service active; 300-second timeout pending administrator application; duplicate user service disabled."
+}

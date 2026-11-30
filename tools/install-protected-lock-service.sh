@@ -57,8 +57,18 @@ EOF
 chmod 644 "$SVC" "$PATH_UNIT"
 systemctl daemon-reload
 systemctl enable --now dsh-protected-lock.path
-systemctl start dsh-protected-lock.service
+# Закрепление запускаем отдельно: если какой-то файл не закрепится, установка
+# юнитов не должна отменяться.
+systemctl start dsh-protected-lock.service || true
 echo
-systemctl --no-pager status dsh-protected-lock.service | head -12
+systemctl --no-pager status dsh-protected-lock.path | head -6 || true
 echo
-echo "Установлено в $DEST_DIR. Скрипт больше не зависит от папки Strata."
+systemctl --no-pager status dsh-protected-lock.service | head -12 || true
+echo
+if [[ -x "$DEST" ]]; then
+  echo "Установлено: $DEST (не зависит от папки Strata)."
+  echo "Проверить: sudo $DEST --status"
+else
+  echo "ОШИБКА: $DEST не создан" >&2
+  exit 1
+fi
