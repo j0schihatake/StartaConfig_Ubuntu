@@ -39,3 +39,8 @@ google-services.json
 # Android Profiling
 *.hprof
 model/
+
+# Local engine and CUDA binaries (keep on disk, do not commit)
+/local/components/engine/**/*.so*
+/local/components/engine/**/strata
+/local/components/engine/**/strata-vision
