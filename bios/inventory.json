@@ -1,0 +1,46 @@
+{
+  "checked_on": "2026-12-05",
+  "hardware": {
+    "laptop": "MSI GT62VR 7RE",
+    "board": "MS-16L2",
+    "gpu": "NVIDIA GeForce GTX 1070 Mobile",
+    "pci_id": "10de:1be1",
+    "subsystem_id": "1462:11bc"
+  },
+  "current_versions": {
+    "system_bios": "E16L2IMS.30E",
+    "system_bios_date": "2018-02-12",
+    "vbios": "86.04.31.00.0D"
+  },
+  "current_version_sources": [
+    "/sys/class/dmi/id/bios_version",
+    "/proc/driver/nvidia/gpus/0000:01:00.0/information"
+  ],
+  "candidate_roms": [
+    {
+      "file": "221488.rom",
+      "size_bytes": 259072,
+      "sha256": "8286faafec000dfe3a9f70ee113136e6a0ff8060c4ba6dd1c418c02aadbfc7ce",
+      "embedded_version": "86.04.5B.00.8A",
+      "compatibility": "not confirmed"
+    },
+    {
+      "file": "235022.rom",
+      "size_bytes": 258560,
+      "sha256": "65e30eaf6b493941d57a8fd9c683d6829845dfdcb9ae0365ad374107aa568c88",
+      "embedded_version": "86.04.5B.00.8A",
+      "compatibility": "not confirmed"
+    }
+  ],
+  "comparison": {
+    "files_identical": false,
+    "common_prefix_identical_bytes": 235520,
+    "different_bytes_in_overlapping_range": 503,
+    "length_difference_bytes": 512
+  },
+  "backup_status": {
+    "system_bios": "not created; no verified supported readback method available",
+    "vbios": "not created; NVFlash absent and sudo requires a local password"
+  },
+  "firmware_written": false
+}
