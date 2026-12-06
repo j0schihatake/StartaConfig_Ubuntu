@@ -44,3 +44,11 @@ model/
 /local/components/engine/**/*.so*
 /local/components/engine/**/strata
 /local/components/engine/**/strata-vision
+
+# Downloaded Strata runtimes and updater state
+/local/components/control/
+/local/components/shapes/
+/local/components/.updates/
+/local/components/.s/
+/local/components/engine/**/strata-q4-lite
+/local/install/ram-budget-*.done

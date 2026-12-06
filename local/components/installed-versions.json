@@ -1,0 +1,38 @@
+{
+  "checked_on": "2026-12-06",
+  "control": {
+    "version": "0.1.75.2",
+    "folder": "0.1.75.2",
+    "sha256": "f642c09664d6fc4fb8cfea597d933537c5cfc0626ac410881b36f1399ae4998b"
+  },
+  "engines": [
+    {
+      "folder": "engine/0.1.73-linux-x86_64-cuda-cuda12",
+      "id": "strata-engine",
+      "version": "0.1.73",
+      "platform": "linux-x86_64",
+      "backend": "cuda",
+      "variant": "cuda12",
+      "min_driver": {
+        "nvidia": "575.51"
+      },
+      "build_id": "5fc48465d8f7+cuda12.9",
+      "entrypoint": "strata"
+    },
+    {
+      "folder": "shapes/q4_lite/engine/0.1.75.1-linux-x86_64-cuda-cuda12",
+      "id": "strata-q4-lite",
+      "version": "0.1.75.1",
+      "platform": "linux-x86_64",
+      "backend": "cuda",
+      "variant": "cuda12",
+      "min_driver": {
+        "nvidia": "575.51"
+      },
+      "build_id": "release-0.1.75.1-cuda12-12.9",
+      "entrypoint": "strata"
+    }
+  ],
+  "bootstrap": "local/terminal/bin/strata; installed separately, not tracked",
+  "weights_tracked": false
+}

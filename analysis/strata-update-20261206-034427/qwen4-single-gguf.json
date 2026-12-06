@@ -1,0 +1,11 @@
+{
+  "file": "model/models/Qwen4_IQ4_XS/Qwen4-35B-A3B-IQ4_XS-Strata.gguf",
+  "bytes": 31442660544,
+  "sha256": "005e0276165245cd2640c051befdd9cbf340c7420fe2b957b1615ba6689fa91f",
+  "architecture": "qwen4exp",
+  "trunk_layers": 40,
+  "tensor_count": 1022,
+  "tensor_bytes_unchanged": true,
+  "requantized": false,
+  "purpose": "prepared Strata GGUF; pack and tokenizer required separately"
+}

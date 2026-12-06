@@ -1,0 +1,165 @@
+{
+  "removed": [
+    "/home/j0schi/Program/Strata/local/install/run-qwen4-35b-a3b-ud-iq4_xs.sh",
+    "/home/j0schi/.config/strata/launch-presets/qwen4-iq4-xs-gtx1070.json",
+    "/home/j0schi/.config/strata/profiles/launch-qwen4-iq4-xs-gtx1070.json",
+    "/home/j0schi/.local/state/strata/launch/qwen4-iq4-xs-gtx1070.json",
+    "/home/j0schi/Program/Strata/model/models/Qwen4_IQ4_XS/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+    "/mnt/D/Strata/Qwen4",
+    "/tmp/strata-qwen4-merge-1efcahx7",
+    "/home/j0schi/Program/Strata/model/qwen4"
+  ],
+  "readonly_files": 29,
+  "protection": [
+    {
+      "path": "/home/j0schi/Program/Strata/model/models/Qwen4_IQ4_XS/runtime-SHA256.json",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/models/Qwen4_IQ4_XS/expert-profile-40x256.bin",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/models/Qwen4_IQ4_XS/Qwen4-35B-A3B-IQ4_XS-Strata.gguf",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/qwen4-iq4_xs/tokenizer/merges.txt",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/qwen4-iq4_xs/tokenizer/vocab.json",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/qwen4-iq4_xs/tokenizer/tokenizer.json",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/qwen4-iq4_xs/tokenizer/token_type.json",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/qwen4-iq4_xs/tokenizer/chat_template.jinja",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/qwen4-iq4_xs/.strata-prepared.json",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/qwen4-iq4_xs/native_experts.txt",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/qwen4-iq4_xs/conversions.json",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/qwen4-iq4_xs/compat-bf16.json",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/qwen4-iq4_xs/dense.bin",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/qwen4-iq4_xs/index.txt",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/models/IQ2_XS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf",
+      "immutable": true,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/models/IQ2_XS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00002-of-00002.gguf",
+      "immutable": true,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/iq2_xs/tokenizer/merges.txt",
+      "immutable": true,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/iq2_xs/tokenizer/vocab.json",
+      "immutable": true,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/iq2_xs/tokenizer/tokenizer.json",
+      "immutable": true,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/iq2_xs/tokenizer/token_type.json",
+      "immutable": true,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/iq2_xs/tokenizer/chat_template.jinja",
+      "immutable": true,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/iq2_xs/native_experts.txt",
+      "immutable": true,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/iq2_xs/conversions.json",
+      "immutable": true,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/iq2_xs/dense.bin",
+      "immutable": true,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/packs/iq2_xs/index.txt",
+      "immutable": true,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/mtp/rt/dense.bin",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/mtp/rt/draft_vocab.bin",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/mtp/rt/dense.txt",
+      "immutable": false,
+      "writable": false
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/model/mtp/rt/experts.bin",
+      "immutable": false,
+      "writable": false
+    }
+  ],
+  "space_free_GB": {
+    "/home": 47.16,
+    "/tmp": 167.94,
+    "/mnt/D": 259.25
+  }
+}

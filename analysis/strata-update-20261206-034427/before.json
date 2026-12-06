@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "path": "/etc/strata/iq2-xs-performance.json",
+      "backup": "0-iq2-xs-performance.json",
+      "sha256": "47785f497ec84ebcdc52aa02251d831b8102f4ee3ef9adb46930176222d61a33"
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/local/strata-iq2_xs.json",
+      "backup": "1-strata-iq2_xs.json",
+      "sha256": "a4bb8a182ea3938727f10796e63875395826e8bb39f30368d623fcba4fdeb980"
+    },
+    {
+      "path": "/home/j0schi/Program/Strata/local/install/strata-coder-iq1_m.json",
+      "backup": "2-strata-coder-iq1_m.json",
+      "sha256": "51f579da728fd32b7c186ec2086e4463d63d092388163fdf0e9f3ff33bee233f"
+    },
+    {
+      "path": "/etc/systemd/system/strata.service",
+      "backup": "3-strata.service",
+      "sha256": "ddc055d64c58dd95806dccaf3f27a5d2da3eb5ced0f3810f4c3fe2861c11f31d"
+    },
+    {
+      "path": "/etc/systemd/system/strata.service.d/90-strata-performance.conf",
+      "backup": "4-90-strata-performance.conf",
+      "sha256": "0300c4752cfd5228db0639e08a0adc4c041567be55ca32e30d39f4ef90881be0"
+    }
+  ],
+  "engine_before": "0.1.50",
+  "control_before": "0.1.51",
+  "service_before": "inactive"
+}

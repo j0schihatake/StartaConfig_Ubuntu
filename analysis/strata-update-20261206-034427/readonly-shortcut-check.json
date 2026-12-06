@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "health": {
+    "status": "ok",
+    "max_context": 32768,
+    "model": "qwen4-35b-a3b-ud-iq4_xs",
+    "family": "qwen4",
+    "images": false,
+    "api_key": false,
+    "image_generation": false,
+    "loaded": true,
+    "service": "strata"
+  },
+  "answer": "42",
+  "elapsed_s": 0.851,
+  "readonly_files": 14,
+  "source_downloads_removed": true,
+  "single_gguf": true
+}

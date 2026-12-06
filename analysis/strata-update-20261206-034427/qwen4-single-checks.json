@@ -1,0 +1,569 @@
+{
+  "load": {
+    "status": "loaded"
+  },
+  "load_s": 48.938,
+  "bench": [
+    {
+      "label": "qwen4-single-ssd",
+      "run": 1,
+      "model": "qwen4-35b-a3b-ud-iq4_xs",
+      "no_thinking": true,
+      "answer_chars": 481,
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "elapsed_s": 4.607,
+      "ttft_s": 0.988,
+      "prompt_tokens": 47,
+      "completion_tokens": 111,
+      "end_to_end_tok_s": 24.094,
+      "stream_decode_tok_s": 30.65
+    },
+    {
+      "label": "qwen4-single-ssd",
+      "run": 2,
+      "model": "qwen4-35b-a3b-ud-iq4_xs",
+      "no_thinking": true,
+      "answer_chars": 481,
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "elapsed_s": 3.133,
+      "ttft_s": 0.109,
+      "prompt_tokens": 47,
+      "completion_tokens": 111,
+      "end_to_end_tok_s": 35.425,
+      "stream_decode_tok_s": 36.711
+    },
+    {
+      "label": "qwen4-single-ssd",
+      "run": 3,
+      "model": "qwen4-35b-a3b-ud-iq4_xs",
+      "no_thinking": true,
+      "answer_chars": 786,
+      "reasoning_chars": 0,
+      "finish_reason": "stop",
+      "elapsed_s": 5.433,
+      "ttft_s": 0.092,
+      "prompt_tokens": 47,
+      "completion_tokens": 192,
+      "end_to_end_tok_s": 35.34,
+      "stream_decode_tok_s": 35.979
+    }
+  ],
+  "math": {
+    "answer": "42",
+    "elapsed_s": 0.781,
+    "usage": {
+      "prompt_tokens": 37,
+      "completion_tokens": 3,
+      "total_tokens": 40,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "anthropic": {
+    "answer": "OK",
+    "usage": {
+      "input_tokens": 1,
+      "output_tokens": 2,
+      "cache_creation_input_tokens": 29,
+      "cache_read_input_tokens": 0
+    }
+  },
+  "lookup": {
+    "answer": "04068321",
+    "elapsed_s": 16.211,
+    "usage": {
+      "prompt_tokens": 7719,
+      "completion_tokens": 9,
+      "total_tokens": 7728,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "seed": 1070,
+    "rows": 512,
+    "key": "key_0173",
+    "expected": "04068321"
+  },
+  "metrics": {
+    "engine": {
+      "model": "qwen4-35b-a3b-ud-iq4_xs",
+      "max_context": 32768,
+      "images": false,
+      "gen": 1,
+      "version": "0.1.75.1",
+      "logit_bias": 1,
+      "context": 32768,
+      "kv": "int8",
+      "kv_resident": 0,
+      "expert_slots": 2092,
+      "experts": 10240,
+      "expert_cache_mib": 3399,
+      "expert_slots_primary": 2092,
+      "expert_cache_primary_mib": 3399,
+      "spec": 12,
+      "mtp_max": 2,
+      "lookup": 3,
+      "vram_free_mib": 685,
+      "cvec": 0,
+      "arena_mib": 16640,
+      "pool_workers": 3,
+      "pcie_frac": "0.55",
+      "spec_min_p": "0.00",
+      "conversation_cache_mib": 9216,
+      "conversation_cache_slots": 4,
+      "conversation_cache_min_free_mib": 2560,
+      "conversation_cache_min_tokens": 0,
+      "tail_role_token": -1,
+      "vram_elastic": 0,
+      "prefill_cap": 4096,
+      "prefill_stages": 1,
+      "stream_all_min": 3072,
+      "prefill_pipe": 0,
+      "engine": "0.1.75.1",
+      "drafting": "off",
+      "drafting_note": ""
+    },
+    "requests": [
+      {
+        "id": "81d09de772d5",
+        "projection": null,
+        "time": 1796541997.6918974,
+        "duration_s": 16.2,
+        "finish": "stop",
+        "gen": 1,
+        "prompt_tokens": 7719,
+        "reused": 0,
+        "output_tokens": 9,
+        "first_engine_token_s": 15.904,
+        "prompt_total": 7719,
+        "prompt_read": 7719,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 9,
+        "prompt_ms": 15864.8,
+        "decode_ms": 325.1,
+        "decode_tok_s": 27.7,
+        "hit_rate": 0.6,
+        "pcie_share": 0.13,
+        "ram_blobs": 0,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 6,
+        "drafts_accepted": 2
+      },
+      {
+        "id": "78ab17103c3a",
+        "projection": null,
+        "time": 1796541997.1089134,
+        "duration_s": 0.6,
+        "finish": "stop",
+        "gen": 1,
+        "prompt_tokens": 30,
+        "reused": 0,
+        "output_tokens": 2,
+        "first_engine_token_s": 0.535,
+        "prompt_total": 30,
+        "prompt_read": 30,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 2,
+        "prompt_ms": 496.9,
+        "decode_ms": 68.3,
+        "decode_tok_s": 29.3,
+        "hit_rate": 0.629,
+        "pcie_share": 0.106,
+        "ram_blobs": 0,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 0,
+        "drafts_accepted": 0
+      },
+      {
+        "id": "16997b36754b",
+        "projection": null,
+        "time": 1796541996.32812,
+        "duration_s": 0.8,
+        "finish": "stop",
+        "gen": 1,
+        "prompt_tokens": 37,
+        "reused": 0,
+        "output_tokens": 3,
+        "first_engine_token_s": 0.703,
+        "prompt_total": 37,
+        "prompt_read": 37,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 3,
+        "prompt_ms": 664.8,
+        "decode_ms": 113.0,
+        "decode_tok_s": 26.5,
+        "hit_rate": 0.387,
+        "pcie_share": 0.203,
+        "ram_blobs": 0,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 0,
+        "drafts_accepted": 0
+      },
+      {
+        "id": "d55e718f744c",
+        "projection": null,
+        "time": 1796541990.883117,
+        "duration_s": 5.4,
+        "finish": "stop",
+        "gen": 1,
+        "prompt_tokens": 47,
+        "reused": 42,
+        "output_tokens": 192,
+        "first_engine_token_s": 0.09,
+        "prompt_total": 47,
+        "prompt_read": 5,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 192,
+        "prompt_ms": 60.6,
+        "decode_ms": 5369.5,
+        "decode_tok_s": 35.8,
+        "hit_rate": 0.831,
+        "pcie_share": 0.036,
+        "ram_blobs": 0,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 23,
+        "drafts_accepted": 10
+      },
+      {
+        "id": "5c9a9df97507",
+        "projection": null,
+        "time": 1796541987.7493699,
+        "duration_s": 3.1,
+        "finish": "stop",
+        "gen": 1,
+        "prompt_tokens": 47,
+        "reused": 42,
+        "output_tokens": 111,
+        "first_engine_token_s": 0.107,
+        "prompt_total": 47,
+        "prompt_read": 5,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 111,
+        "prompt_ms": 66.2,
+        "decode_ms": 3063.7,
+        "decode_tok_s": 36.2,
+        "hit_rate": 0.864,
+        "pcie_share": 0.021,
+        "ram_blobs": 0,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 8,
+        "drafts_accepted": 4
+      },
+      {
+        "id": "bd74f486c528",
+        "projection": null,
+        "time": 1796541983.146071,
+        "duration_s": 4.6,
+        "finish": "stop",
+        "gen": 1,
+        "prompt_tokens": 47,
+        "reused": 0,
+        "output_tokens": 111,
+        "first_engine_token_s": 0.982,
+        "prompt_total": 47,
+        "prompt_read": 47,
+        "reasoning_recoveries": 0,
+        "reasoning_repeat_coverage": 0.0,
+        "engine_generated": 111,
+        "prompt_ms": 937.6,
+        "decode_ms": 3662.6,
+        "decode_tok_s": 30.3,
+        "hit_rate": 0.801,
+        "pcie_share": 0.064,
+        "ram_blobs": 0,
+        "file_blobs": 0,
+        "file_mb": 0,
+        "drafts_offered": 14,
+        "drafts_accepted": 6
+      }
+    ],
+    "totals": {
+      "since": 1796541452.6748264,
+      "requests": 6,
+      "prompt_tokens": 7927,
+      "reused": 84,
+      "output_tokens": 428,
+      "prompt_ms": 18090.899999999998,
+      "decode_ms": 12602.199999999999,
+      "drafts_offered": 51,
+      "drafts_accepted": 22
+    },
+    "conversation_cache": {
+      "enabled": true,
+      "budget_mib": 9216,
+      "slots": 4,
+      "parked": 3,
+      "bytes": 400782016,
+      "evictions": 0,
+      "parks": 3,
+      "restores": 0,
+      "last_event": "parked",
+      "last_tokens": 31,
+      "last_at": 1796542013.888437,
+      "refused": {},
+      "refused_total": 0,
+      "last_refused": null,
+      "disk_on": false,
+      "disk_files": 0,
+      "disk_mib": 0.0,
+      "disk_cap_mib": 0.0,
+      "disk_writes": 0,
+      "disk_reads": 0,
+      "requests": 6,
+      "requests_reused": 2,
+      "reused_tokens": 84,
+      "prompt_tokens": 7927,
+      "last_reused": 0,
+      "last_prompt": 7719
+    }
+  },
+  "ok": true,
+  "health": {
+    "status": "ok",
+    "max_context": 32768,
+    "model": "qwen4-35b-a3b-ud-iq4_xs",
+    "family": "qwen4",
+    "images": false,
+    "api_key": false,
+    "image_generation": false,
+    "loaded": true,
+    "service": "strata"
+  },
+  "telemetry": [
+    {
+      "at": 1796541934.1099253,
+      "gpu": "57, 4, 529, 1442, 37.28, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541937.1359096,
+      "gpu": "57, 41, 682, 1480, 37.33, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541940.1616483,
+      "gpu": "57, 4, 2759, 1556, 39.09, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541943.1856868,
+      "gpu": "58, 1, 2909, 1442, 36.85, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541946.2262068,
+      "gpu": "58, 3, 3732, 1442, 37.09, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541949.419277,
+      "gpu": "58, 2, 3755, 1442, 37.06, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541952.4544296,
+      "gpu": "58, 3, 3824, 1442, 37.07, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541955.520697,
+      "gpu": "58, 2, 3835, 1442, 36.79, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541958.5442474,
+      "gpu": "58, 2, 3839, 1442, 36.97, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541961.5683064,
+      "gpu": "58, 2, 3837, 1442, 36.56, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541964.6011693,
+      "gpu": "58, 2, 3843, 1442, 37.14, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541967.6252933,
+      "gpu": "57, 3, 3892, 1442, 36.81, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541970.648361,
+      "gpu": "57, 4, 3893, 1442, 36.62, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541973.6732507,
+      "gpu": "57, 3, 3894, 1442, 38.61, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541976.696405,
+      "gpu": "57, 3, 3902, 1442, 36.55, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541979.720376,
+      "gpu": "57, 4, 3908, 1442, 36.96, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541982.7466834,
+      "gpu": "58, 50, 7463, 1645, 43.99, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541985.7725089,
+      "gpu": "59, 99, 7491, 1645, 94.74, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541988.8037357,
+      "gpu": "60, 99, 7496, 1645, 93.89, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541991.834928,
+      "gpu": "62, 100, 7488, 1645, 89.61, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541994.8686109,
+      "gpu": "62, 99, 7488, 1645, 89.96, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796541997.8966684,
+      "gpu": "63, 55, 7553, 1442, 93.74, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796542000.9204445,
+      "gpu": "64, 100, 7581, 1442, 92.63, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796542003.9495556,
+      "gpu": "65, 100, 7581, 1442, 94.97, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796542006.9754143,
+      "gpu": "66, 100, 7582, 1506, 125.82, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796542010.0008764,
+      "gpu": "67, 100, 7582, 1506, 108.50, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    },
+    {
+      "at": 1796542013.0318913,
+      "gpu": "68, 100, 7582, 1442, 93.20, Not Active, Not Active",
+      "cpu_throttle_counts": {
+        "core_throttle_count": 183,
+        "package_throttle_count": 316
+      }
+    }
+  ]
+}

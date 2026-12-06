@@ -1,0 +1,18 @@
+[Unit]
+Description=Strata: Qwen3.8 Flash-Next IQ2_XS (lazy load, unload after 10 min idle)
+After=network.target
+
+[Service]
+Type=simple
+User=j0schi
+Group=j0schi
+Environment=HOME=/home/j0schi
+Environment=STRATA_COMPONENTS_DIR=/home/j0schi/Program/Strata/local/components
+WorkingDirectory=/home/j0schi/Program/Strata/local
+ExecStart=/home/j0schi/Program/Strata/local/terminal/bin/strata serve --profile /home/j0schi/Program/Strata/local/strata-iq2_xs.json
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target
