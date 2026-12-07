@@ -2,7 +2,8 @@
 # Launch the separately validated Qwen4 profile from its desktop shortcut.
 set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "$0")/.." && pwd)
-URL=http://127.0.0.1:8081
+URL=http://127.0.0.1:8080
+source "$ROOT/tools/strata-services.sh"
 finish() {
   status=$?
   if (( status != 0 )); then
@@ -12,14 +13,9 @@ finish() {
 }
 trap finish EXIT
 [[ -f "$ROOT/local/strata-qwen4-iq4_xs.json" ]] || { echo 'Профиль Qwen4 ещё не подготовлен.' >&2; exit 1; }
-# Selecting Qwen4 releases the other model's GPU memory; its system service stays up.
-if health=$(curl -fsS --max-time 3 http://127.0.0.1:8080/health 2>/dev/null); then
-  if python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("loaded") else 1)' <<< "$health"; then
-    echo 'Выгружаю другую модель Strata из памяти перед запуском Qwen4...'
-    curl -fsS --max-time 120 -X POST 'http://127.0.0.1:8080/unload?wait=1' -H 'Content-Type: application/json' -d '{}'
-    echo
-  fi
-fi
+# Stop the old listener as well as its model: Javader always uses port 8080.
+strata_lock
+strata_stop_iq2
 echo 'Запускаю Qwen4 IQ4_XS...'
 systemctl --user start strata-qwen4.service
 ready=0
@@ -32,5 +28,8 @@ echo 'Загружаю модель; после пяти минут просто
 curl -fsS --max-time 600 -X POST "$URL/load" -H 'Content-Type: application/json' -d '{}'
 echo
 curl -fsS --max-time 5 "$URL/health" | python3 -c 'import json,sys; sys.exit(0 if json.load(sys.stdin).get("loaded") else 1)'
-echo "Готово: $URL/"
+curl -fsS --max-time 5 "$URL/v1/models" | python3 -c 'import json,sys; sys.exit(0 if any(m.get("id")=="qwen4-35b-a3b-ud-iq4_xs" for m in json.load(sys.stdin).get("data", [])) else 1)'
+echo "Готово: Qwen4, $URL/ (Javader: strata)"
+flock -u 9
+exec 9>&-
 if [[ ${1:-} != --no-open ]]; then xdg-open "$URL/" >/dev/null 2>&1 || true;fi

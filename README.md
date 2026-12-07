@@ -8,7 +8,7 @@
 | Модель | Профиль | API | Простой до выгрузки |
 | --- | --- | --- | --- |
 | IQ2_XS | `/etc/strata/iq2-xs-performance.json` | `127.0.0.1:8080` | 300 с |
-| Qwen4-35B-A3B UD-IQ4_XS | `local/strata-qwen4-iq4_xs.json` | `127.0.0.1:8081` | 300 с |
+| Qwen4-35B-A3B UD-IQ4_XS | `local/strata-qwen4-iq4_xs.json` | `127.0.0.1:8080` | 300 с |
 
 Qwen4 использует один файл
 `model/models/Qwen4_IQ4_XS/Qwen4-35B-A3B-IQ4_XS-Strata.gguf`
@@ -34,16 +34,30 @@ systemd user session и GNOME Terminal для ярлыка.
 ```bash
 bash tools/install-qwen4-shortcut.sh
 bash tools/start-strata-qwen4.sh --no-open
-curl -fsS http://127.0.0.1:8081/health
+curl -fsS http://127.0.0.1:8080/health
 ```
 
-Установщик создаёт `~/Desktop/strata-qwen4.desktop` (или системный каталог
+Установщик создаёт ярлыки `~/Desktop/strata-stop.desktop` (полная остановка
+обеих служб) и `~/Desktop/strata-qwen4.desktop` (или системный каталог
 рабочего стола), `~/.local/bin/strata-qwen4-start.sh` и
 `~/.config/systemd/user/strata-qwen4.service`. Загрузка при входе не включается.
 Известный прежний `~/.local/bin/strata-start.sh` получает переключение моделей;
 его копия сохраняется как `strata-start.sh.before-qwen4`. При выборе одной
-модели скрипт выгружает другую из памяти. Для старого системного сервиса
+модели скрипт останавливает другую службу и освобождает общий порт 8080. Для старого системного сервиса
 по-прежнему может потребоваться sudo.
+
+Оба ярлыка запуска используют один адрес `http://127.0.0.1:8080`:
+Javader в меню `/model` → `strata` получает текущую модель через `/v1/models`.
+Две службы одновременно на этом порту не запускаются. Если адрес Strata
+в Javader вручную менялся на 8081, верните его на 8080 в меню провайдера.
+Ярлык «Остановить Strata» запускает `tools/stop-strata.sh`, останавливая
+`strata-qwen4.service` пользователя, системную `strata.service` и прежнюю
+пользовательскую `strata-iq2xs.service`, если она запущена. Это полная остановка,
+в отличие от `local/stop-strata.sh`, который только выгружает старую модель.
+Для системной службы sudo запрашивает пароль в окне терминала. Остановка
+не отключает её запуск при следующей загрузке системы. Параллельные клики
+защищены общим lock-файлом в пользовательском runtime-каталоге.
+Проверка сценариев без запуска моделей: `python3 tools/test-strata-launchers.py`.
 
 Журнал: `journalctl --user -u strata-qwen4 -n 40`.
 Откат ярлыка и службы: `bash tools/install-qwen4-shortcut.sh --off`.

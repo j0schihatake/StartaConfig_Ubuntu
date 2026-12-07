@@ -1,0 +1,18 @@
+{
+  "endpoint": "http://127.0.0.1:8080",
+  "scenario_tests_passed": 6,
+  "iq2_discovery_from_existing_profile": [
+    "qwen3.8-flash-next-iq2_xs"
+  ],
+  "qwen4_discovery_from_installed_shortcut": [
+    "qwen4-35b-a3b-ud-iq4_xs"
+  ],
+  "qwen4_answer": "42",
+  "after_stop": {
+    "strata.service": "inactive",
+    "strata-qwen4.service": "inactive",
+    "strata-iq2xs.service": "inactive"
+  },
+  "api_stopped": true,
+  "ok": true
+}

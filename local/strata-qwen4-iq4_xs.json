@@ -30,7 +30,7 @@
   "arch": "qwen4exp_q4_lite",
   "log": "/home/j0schi/Program/Strata/local/qwen4-engine.log",
   "lib_dirs": [],
-  "port": 8081,
+  "port": 8080,
   "drafting": "off",
   "effort": "off",
   "thinking": "off",
