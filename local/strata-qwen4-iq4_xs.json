@@ -22,7 +22,8 @@
     "--spec",
     "2",
     "--max-context",
-    "32768"
+    "1048576",
+    "--kv-grow"
   ],
   "cwd": "/home/j0schi/Program/Strata/local/terminal",
   "tokenizer": "/home/j0schi/Program/Strata/model/packs/qwen4-iq4_xs/tokenizer",
@@ -60,7 +61,8 @@
     "--spec",
     "2",
     "--max-context",
-    "32768"
+    "1048576",
+    "--kv-grow"
   ],
   "mtp": false,
   "state_epoch": 1,

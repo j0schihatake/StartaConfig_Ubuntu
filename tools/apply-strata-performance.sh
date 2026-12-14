@@ -4,7 +4,7 @@
 # sudo bash tools/apply-strata-performance.sh [--off]
 set -euo pipefail
 ROOT=$(cd -- "$(dirname -- "$0")/.." && pwd)
-SOURCE="$ROOT/analysis/strata-performance-2026-11-12/strata-iq2_xs-performance.json"
+SOURCE="$ROOT/local/install/strata-iq2-xs-performance.json"
 DROPIN=/etc/systemd/system/strata.service.d/90-strata-performance.conf
 PROFILE=/etc/strata/iq2-xs-performance.json
 if (( EUID != 0 )); then

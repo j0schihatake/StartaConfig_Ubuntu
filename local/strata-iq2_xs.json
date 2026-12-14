@@ -20,7 +20,7 @@
     "--mtp",
     "/home/j0schi/Program/Strata/model/mtp/rt",
     "--max-context",
-    "65536",
+    "262144",
     "--kv",
     "int8",
     "--kv-resident",
