@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -39,7 +40,7 @@ if name == 'curl':
     elif s.get('system:strata.service') == 'active': model = 'qwen3.8-flash-next-iq2_xs'
     else: sys.exit(7)
     if url.endswith('/v1/models'): print(json.dumps({'data': [{'id': model}]}))
-    elif url.endswith('/health'): print(json.dumps({'model': model, 'loaded': True}))
+    elif url.endswith('/health'): print(json.dumps({'model': model, 'loaded': True, 'max_context': int(os.getenv('HEALTH_LIMIT', '98765'))}))
     elif url.endswith('/load'): print('{"status":"loaded"}')
     else: sys.exit(1)
 '''
@@ -50,6 +51,22 @@ class Launchers(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.dir = Path(self.tmp.name)
+        # Never touch installed profiles, model weights or system services.
+        for folder in ("tools", "local"):
+            (self.dir / folder).mkdir()
+        for src in ("tools/strata-services.sh", "tools/start-strata-qwen4.sh",
+                    "tools/stop-strata.sh", "tools/strata-context.py", "local/strata-start.sh",
+                    "local/strata-qwen4-iq4_xs.json", "local/strata-iq2_xs.json"):
+            shutil.copyfile(ROOT / src, self.dir / src)
+        iq = self.dir / "local/strata-start.sh"
+        iq.write_text(iq.read_text().replace("/etc/strata/iq2-xs-performance.json",
+                                             '"$ROOT/local/strata-iq2_xs.json"'))
+        control = self.dir / "local/components/control"
+        (control / "test/tools").mkdir(parents=True)
+        (control / "active.json").write_text('{"folder":"test"}')
+        self.reader = control / "test/tools/gguf_reader.py"
+        self.reader.write_text("class GGUFFile:\n    def __init__(self, path):\n"
+                               "        self.metadata = {'general.architecture':'toy','toy.context_length':98765}\n")
         for name in ('systemctl', 'sudo', 'curl'):
             p = self.dir / name
             p.write_text(MOCK)
@@ -58,13 +75,13 @@ class Launchers(unittest.TestCase):
         self.log = self.dir / 'calls.log'
         self.env = dict(os.environ, PATH=str(self.dir) + ':' + os.environ['PATH'],
                         FAKE_STATE=str(self.state), FAKE_LOG=str(self.log),
-                        XDG_RUNTIME_DIR=str(self.dir), STRATA_ROOT=str(ROOT))
+                        XDG_RUNTIME_DIR=str(self.dir), STRATA_ROOT=str(self.dir))
 
     def run_script(self, script, states, **env):
         self.state.write_text(json.dumps(states))
-        result = subprocess.run(['bash', str(ROOT / script), '--no-open'], env=self.env | env,
+        result = subprocess.run(['bash', str(self.dir / script), '--no-open'], env=self.env | env,
                                 capture_output=True, text=True, timeout=15)
-        return result, json.loads(self.state.read_text()), self.log.read_text()
+        return result, json.loads(self.state.read_text()), self.log.read_text() if self.log.exists() else ""
 
     def test_qwen_stops_iq2_before_start(self):
         r, s, log = self.run_script('tools/start-strata-qwen4.sh', {'system:strata.service': 'active'})
@@ -73,6 +90,25 @@ class Launchers(unittest.TestCase):
         self.assertEqual(s['user:strata-qwen4.service'], 'active')
         self.assertLess(log.index('systemctl stop strata.service'), log.index('systemctl --user start strata-qwen4.service'))
         self.assertIn('http://127.0.0.1:8080/v1/models', log)
+
+        profile = json.loads((self.dir / "local/strata-qwen4-iq4_xs.json").read_text())
+        for key in ("args", "args_written"):
+            args = profile[key]
+            self.assertEqual(args[args.index("--max-context") + 1], "98765")
+
+    def test_missing_metadata_keeps_running_model(self):
+        self.reader.write_text(self.reader.read_text().replace("toy.context_length", "other.context_length"))
+        initial = {"system:strata.service": "active"}
+        r, state, log = self.run_script("tools/start-strata-qwen4.sh", initial)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual(initial, state)
+        self.assertNotIn("systemctl", log)
+
+    def test_wrong_context_blocks_load(self):
+        r, _, log = self.run_script("tools/start-strata-qwen4.sh", {}, HEALTH_LIMIT="1")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("max_context", r.stderr)
+        self.assertNotIn("/load", log)
 
     def test_iq2_stops_qwen_before_start(self):
         r, s, log = self.run_script('local/strata-start.sh', {'user:strata-qwen4.service': 'active'})
@@ -104,6 +140,11 @@ class Launchers(unittest.TestCase):
         self.assertIn('Не все службы', r.stdout)
 
     def test_existing_iq2_does_not_require_sudo(self):
+        p = self.dir / 'local/strata-iq2_xs.json'
+        profile = json.loads(p.read_text())
+        args = profile["args"]
+        args[args.index("--max-context") + 1] = "98765"
+        p.write_text(json.dumps(profile))
         r, _, log = self.run_script('local/strata-start.sh', {'system:strata.service': 'active'}, DENY_SUDO='1')
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertNotIn('sudo ', log)

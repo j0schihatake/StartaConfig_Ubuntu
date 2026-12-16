@@ -71,7 +71,7 @@ chmod 755 "$WRAPPER" "$SHORTCUT"
 # Only replace the known original or the same managed launcher; keep custom launchers.
 if [[ -f "$OLD_WRAPPER" ]]; then
   old_sha=$(sha256sum "$OLD_WRAPPER" | cut -d ' ' -f1)
-  if [[ "$old_sha" == cfae8acfb6b77dda3cf36eae4f68387cfe7d5968d36675df3329635cee084261 ]] || [[ "$old_sha" == b124a7947d9b67dfb236eebe84810d2b59b2f8f7d914e3728362ff957121c63b ]] || cmp -s "$OLD_WRAPPER" "$ROOT/local/strata-start.sh"; then
+  if [[ "$old_sha" == 4ae067b3a139220d797d126ddb78c144e26b8201ccf1ecf7c183c928d7d4305d || "$old_sha" == cfae8acfb6b77dda3cf36eae4f68387cfe7d5968d36675df3329635cee084261 ]] || [[ "$old_sha" == b124a7947d9b67dfb236eebe84810d2b59b2f8f7d914e3728362ff957121c63b ]] || cmp -s "$OLD_WRAPPER" "$ROOT/local/strata-start.sh"; then
     [[ -f "$OLD_BACKUP" ]] || cp -p -- "$OLD_WRAPPER" "$OLD_BACKUP"
     # Pin the actual checkout path for installed copies outside this repository.
     python3 - "$ROOT/local/strata-start.sh" "$OLD_WRAPPER" "$ROOT" <<'PYINSTALL'
