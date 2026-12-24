@@ -1,0 +1,49 @@
+{
+  "exe": "component:strata-nemochonk",
+  "args": [
+    "--model",
+    "/home/j0schi/Program/Strata/model/nemochonk-data/models/nemochonk/NemoChonk-Nano-95B-A7B-Compact.strata",
+    "--ctx",
+    "524288"
+  ],
+  "cwd": "/home/j0schi/Program/Strata/local/components/control/0.1.93",
+  "tokenizer": "/home/j0schi/Program/Strata/model/nemochonk-data/models/nemochonk/tokenizer-serve",
+  "model_name": "nemochonk-compact",
+  "arch": "nemochonk",
+  "log": "/home/j0schi/Program/Strata/local/nano-engine.log",
+  "lib_dirs": [],
+  "port": 8080,
+  "drafting": "off",
+  "family": "nemochonk",
+  "nemochonk_plan": {
+    "tier": "hybrid",
+    "tier_mode": "B",
+    "words": "does not fit: needs 0.4 GiB more memory to start",
+    "vram_use_gib": 7.01,
+    "ram_use_gib": 30.72,
+    "ssd_gib": 0.0
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "min_p": 0.005
+  },
+  "gpu": 0,
+  "gpus_asked": true,
+  "shape_title": "Mistral 5 Nano NemoChonk-Nano-95B-A7B",
+  "args_written": [
+    "--model",
+    "/home/j0schi/Program/Strata/model/nemochonk-data/models/nemochonk/NemoChonk-Nano-95B-A7B-Compact.strata",
+    "--ctx",
+    "524288"
+  ],
+  "state_epoch": 2,
+  "host": "127.0.0.1",
+  "open_browser": false,
+  "args_derived": [
+    "--model",
+    "/home/j0schi/Program/Strata/model/nemochonk-data/models/nemochonk/NemoChonk-Nano-95B-A7B-Compact.strata",
+    "--ctx",
+    "524288"
+  ]
+}

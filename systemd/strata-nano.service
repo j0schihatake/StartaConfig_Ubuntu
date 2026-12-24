@@ -1,5 +1,5 @@
 [Unit]
-Description=Strata Mistral 5 Nano Compact (512K, localhost)
+Description=Strata Mistral 5 Nano Compact (1M elastic, localhost)
 After=network.target
 
 [Service]

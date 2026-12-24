@@ -4,7 +4,7 @@
     "--model",
     "/home/j0schi/Program/Strata/model/nemochonk-data/models/nemochonk/NemoChonk-Nano-95B-A7B-Compact.strata",
     "--ctx",
-    "524288"
+    "1048576"
   ],
   "cwd": "/home/j0schi/Program/Strata/local/components/control/0.1.93",
   "tokenizer": "/home/j0schi/Program/Strata/model/nemochonk-data/models/nemochonk/tokenizer-serve",
@@ -18,8 +18,8 @@
   "nemochonk_plan": {
     "tier": "hybrid",
     "tier_mode": "B",
-    "words": "does not fit: needs 0.4 GiB more memory to start",
-    "vram_use_gib": 7.01,
+    "words": "does not fit: needs 2.1 GiB more memory to start",
+    "vram_use_gib": 6.96,
     "ram_use_gib": 30.72,
     "ssd_gib": 0.0
   },
@@ -35,7 +35,7 @@
     "--model",
     "/home/j0schi/Program/Strata/model/nemochonk-data/models/nemochonk/NemoChonk-Nano-95B-A7B-Compact.strata",
     "--ctx",
-    "524288"
+    "1048576"
   ],
   "state_epoch": 2,
   "host": "127.0.0.1",
@@ -44,6 +44,6 @@
     "--model",
     "/home/j0schi/Program/Strata/model/nemochonk-data/models/nemochonk/NemoChonk-Nano-95B-A7B-Compact.strata",
     "--ctx",
-    "524288"
+    "1048576"
   ]
 }
