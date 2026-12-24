@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Strata — Mistral 5 Nano
+Exec=/usr/bin/gnome-terminal --title=Strata -- "/home/j0schi/.local/bin/strata-bt-model.sh" nano
+Icon=utilities-terminal
+Terminal=false
+Categories=Utility;

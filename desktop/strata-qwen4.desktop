@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Strata — Qwen4 35B
+Exec=/usr/bin/gnome-terminal --title=Strata -- "/home/j0schi/.local/bin/strata-bt-model.sh" qwen4
+Icon=utilities-terminal
+Terminal=false
+Categories=Utility;

@@ -1,0 +1,12 @@
+[Unit]
+Description=Strata Qwen4 IQ4_XS (unload after 5 minutes idle)
+After=network.target
+
+[Service]
+Type=simple
+Environment="STRATA_COMPONENTS_DIR=/home/j0schi/Program/Strata/local/components"
+WorkingDirectory=/home/j0schi/Program/Strata/local
+ExecStart="/home/j0schi/Program/Strata/local/terminal/bin/strata" serve --profile "/home/j0schi/Program/Strata/local/strata-qwen4-iq4_xs.json"
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=90

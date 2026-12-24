@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Остановить обе модели Strata
+Exec=/usr/bin/gnome-terminal --title=Strata -- "/home/j0schi/.local/bin/strata-bt-model.sh" stop
+Icon=process-stop
+Terminal=false
+Categories=Utility;

@@ -1,0 +1,11 @@
+[Unit]
+Description=Strata Mistral 5 Nano Compact (512K, localhost)
+After=network.target
+
+[Service]
+Type=simple
+Environment="STRATA_COMPONENTS_DIR=/home/j0schi/Program/Strata/local/components"
+WorkingDirectory=/home/j0schi/Program/Strata/local
+ExecStart="/home/j0schi/Program/Strata/local/terminal/bin/strata" serve --profile "/home/j0schi/Program/Strata/local/strata-nano-compact.json"
+Restart=no
+TimeoutStopSec=90
